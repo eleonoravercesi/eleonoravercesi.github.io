@@ -502,6 +502,9 @@ footer.sticky-bottom {
   margin-bottom: -2rem;
   text-align: right;
 }
+.publications {
+  counter-reset: pubnum;
+}
 .publications ol.bibliography {
   list-style: none;
   padding: 0;
@@ -509,6 +512,14 @@ footer.sticky-bottom {
 }
 .publications ol.bibliography li {
   margin-bottom: 1rem;
+  counter-increment: pubnum;
+}
+.publications ol.bibliography li .abbr::before {
+  content: "[" counter(pubnum) "]";
+  display: block;
+  text-align: right;
+  font-weight: normal;
+  color: var(--global-text-color);
 }
 .publications ol.bibliography li .preview {
   width: 100%;

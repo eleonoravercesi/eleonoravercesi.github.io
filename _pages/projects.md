@@ -5,76 +5,47 @@ permalink: /projects/
 description:
 nav: true
 nav_order: 4
-horizontal: false
 ---
 
 <style>
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 16px;
-    align-items: stretch;      /* all cards in a row get the same height */
+  .projects-intro {
+    margin-bottom: 2rem;
   }
-  .project-grid > .grid-sizer {
-    display: none !important;  /* Masonry helper, not needed in a CSS grid */
+  .project-entry {
+    border-left: 3px solid var(--global-theme-color);
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    margin-bottom: 2rem;
   }
-  .project-grid > .grid-item {
-    width: auto !important;    /* drop the theme's fixed width */
-    position: static !important;
-    float: none !important;
-    margin: 0 !important;
+  .project-entry h3 {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin: 0 0 0.25rem 0;
   }
-  .project-grid > .grid-item > a,
-  .project-grid .card {
-    display: block;
-    height: 100%;
+  .project-entry .project-collab {
+    font-style: italic;
+    color: var(--global-text-color-light);
+    margin-bottom: 0.5rem;
+  }
+  .project-entry .project-body p:last-child {
+    margin-bottom: 0;
   }
 </style>
 
-<!-- pages/projects.md -->
-<div class="projects">
-{%- if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {%- for category in page.display_categories %}
-  <h2 class="category">{{ category }}</h2>
-  {%- assign categorized_projects = site.projects | where: "category", category -%}
-  {%- assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal -%}
-  <div class="container">
-    <div class="row row-cols-2">
-    {%- for project in sorted_projects -%}
-      {% include projects_horizontal.html %}
-    {%- endfor %}
-    </div>
-  </div>
-  {%- else -%}
-  <div class="project-grid">
-    {%- for project in sorted_projects -%}
-      {% include projects.html %}
-    {%- endfor %}
-  </div>
-  {%- endif -%}
-  {% endfor %}
+<p class="projects-intro">
+These are the projects I am currently working on. I love collaborating with peers: if you are interested in any of
+these topics, or would like to start something new together, feel free to
+<a href="mailto:{{ site.email }}">get in touch</a>!
+</p>
 
-{%- else -%}
-<!-- Display projects without categories -->
+<div class="projects">
 {%- assign sorted_projects = site.projects | sort: "importance" -%}
-  <!-- Generate cards for each project -->
-{% if page.horizontal -%}
-  <div class="container">
-    <div class="row row-cols-2">
-    {%- for project in sorted_projects -%}
-      {% include projects_horizontal.html %}
-    {%- endfor %}
-    </div>
+{%- for project in sorted_projects %}
+  <div class="project-entry">
+    <h3>{{ project.title }}</h3>
+    {%- if project.description and project.description != "" %}
+    <div class="project-collab">{{ project.description }}</div>
+    {%- endif %}
+    <div class="project-body">{{ project.content | markdownify }}</div>
   </div>
-  {%- else -%}
-  <div class="project-grid">
-    {%- for project in sorted_projects -%}
-      {% include projects.html %}
-    {%- endfor %}
-  </div>
-  {%- endif -%}
-{%- endif -%}
+{%- endfor %}
 </div>

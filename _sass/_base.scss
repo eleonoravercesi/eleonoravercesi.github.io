@@ -480,6 +480,7 @@ footer.sticky-bottom {
     margin-bottom: -2rem;
     text-align: right;
   }
+  counter-reset: pubnum;
   ol.bibliography {
     list-style: none;
     padding: 0;
@@ -487,6 +488,14 @@ footer.sticky-bottom {
 
     li {
       margin-bottom: 1rem;
+      counter-increment: pubnum;
+      .abbr::before {
+        content: "[" counter(pubnum) "]";
+        display: block;
+        text-align: right;
+        font-weight: normal;
+        color: var(--global-text-color);
+      }
       .preview {
         width: 100%;
         min-width: 80px;
